@@ -1,16 +1,44 @@
-# React + Vite
+# RHAMNA MARKET
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Catalogue de produits locaux de Benguerir, réalisé avec React et Vite.
 
-Currently, two official plugins are available:
+## Installation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Ouvre ensuite l'adresse affichée par Vite (généralement http://localhost:5173).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fonctionnalités
 
-## Expanding the ESLint configuration
+- Catalogue de 12 produits
+- Recherche par nom et description
+- Filtre par catégorie
+- Filtre de disponibilité (tous / en stock / rupture)
+- Favoris gérés avec `useState`
+- Panneau de détails d'un produit
+- Interface responsive
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Structure
+
+```text
+src/
+  components/
+    Header.jsx
+    SearchFilterBar.jsx
+    ProductList.jsx
+    ProductCard.jsx
+    ProductDetail.jsx
+  data/products.js
+  modules/ProductCard.module.css
+  App.jsx
+  App.css
+  main.jsx
+```
+
+## Travail collaboratif GitHub
+
+Chaque membre doit travailler sur sa branche dédiée, puis ouvrir une Pull Request vers `main`.
+Ne développez pas directement sur `main`.

@@ -1,31 +1,14 @@
+import { ShoppingBasket, MapPin } from "lucide-react";
 
-function Header({ totalProducts, visibleCount, favoritesCount }) {
+export default function Header({ favoriteCount }) {
   return (
-    <header className="header">
-      <div className="header-content">
-        <div className="brand">
-          <span className="brand-icon">🛍️</span>
-
-          <div>
-            <h1>RHAMNA MARKET</h1>
-            <p>Le meilleur du terroir, de l'artisanat et de la technologie.</p>
-          </div>
-        </div>
-
-        <div className="header-stats">
-          <div className="stat-card">
-            <span>Produits affichés</span>
-            <strong>{visibleCount} / {totalProducts}</strong>
-          </div>
-
-          <div className="stat-card">
-            <span>Mes favoris</span>
-            <strong>❤️ {favoritesCount}</strong>
-          </div>
-        </div>
-      </div>
+    <header className="site-header">
+      <a className="brand" href="/" aria-label="RHAMNA MARKET accueil">
+        <span className="brand-mark"><ShoppingBasket size={23} /></span>
+        <span><strong>RHAMNA</strong><small>MARKET</small></span>
+      </a>
+      <div className="header-location"><MapPin size={16} /> <span>Benguerir, Maroc</span></div>
+      <div className="header-favorites">♡ <span>{favoriteCount} favoris</span></div>
     </header>
   );
 }
-
-export default Header;

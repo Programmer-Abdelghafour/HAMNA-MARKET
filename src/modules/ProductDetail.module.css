@@ -1,0 +1,19 @@
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(17, 29, 20, .42); display: flex; justify-content: flex-end; }
+.panel { width: min(440px, 100%); height: 100%; overflow-y: auto; background: #fff; box-shadow: -15px 0 45px rgba(0,0,0,.12); position: relative; animation: slideIn .22s ease-out; }
+@keyframes slideIn { from { transform: translateX(30px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+.close { position: absolute; z-index: 2; top: 18px; right: 18px; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; cursor: pointer; color: #334437; }
+.hero { height: 270px; display: grid; place-items: center; }
+.hero span { font-size: 105px; }
+.content { padding: 28px; }
+.category { color: #788275; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+.content h2 { margin: 9px 0; font-size: 29px; letter-spacing: -1px; }
+.price { margin: 0 0 12px; color: #235b3d; font-size: 25px; font-weight: 800; }
+.price small { color: #899187; font-size: 13px; font-weight: 500; }
+.available, .unavailable { font-size: 12px; font-weight: 700; color: #28734b; }
+.unavailable { color: #a04f45; }
+.description { color: #697367; line-height: 1.7; font-size: 14px; margin: 24px 0; }
+.meta { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid #edf0eb; color: #50705a; }
+.meta span { display: grid; gap: 3px; }
+.meta small { color: #899187; font-size: 11px; }
+.meta strong { color: #303c32; font-size: 13px; }
+.favoriteButton { margin-top: 22px; width: 100%; padding: 14px; display: flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 12px; background: #285c3e; color: white; font-weight: 700; cursor: pointer; }

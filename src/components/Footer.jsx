@@ -3,18 +3,23 @@ function Footer({ totalCount }) {
   return (
     <footer className="footer">
       <div className="footer-content">
+
         <h3>RHAMNA MARKET</h3>
 
         <p>
-          Valoriser les produits locaux et accompagner
-          les consommateurs de la région de Rhamna.
+          Découvrez les meilleurs produits du terroir,
+          de l'artisanat et de la technologie.
         </p>
-
-        <span>© {new Date().getFullYear()} RHAMNA MARKET — ISTA Benguerir</span>
 
         <p className="footer-count">
-          {totalCount} produits référencés
+          {totalCount} produits référencés dans notre catalogue.
         </p>
+
+        <span>
+          © {new Date().getFullYear()} RHAMNA MARKET
+          — ISTA Benguerir. Tous droits réservés.
+        </span>
+
       </div>
     </footer>
   );

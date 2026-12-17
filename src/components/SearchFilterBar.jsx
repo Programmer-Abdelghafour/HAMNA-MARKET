@@ -1,76 +1,34 @@
-function SearchFilterBar({
-  categories,
-  searchTerm,
-  onSearchChange,
-  selectedCategory,
-  onCategoryChange,
-  onlyAvailable,
-  onToggleAvailable,
-  onlyFavorites,
-  onToggleFavorites,
-  onResetFilters
+import { Search, SlidersHorizontal } from "lucide-react";
+
+export default function SearchFilterBar({
+  search, onSearchChange, category, onCategoryChange,
+  stockFilter, onStockFilterChange, categories
 }) {
   return (
-    <div className="filters-bar">
-
-      {/* Barre de recherche */}
-      <input
-        type="text"
-        placeholder="Rechercher un produit..."
-        value={searchTerm}
-        onChange={(e) => onSearchChange(e.target.value)}
-      />
-
-      {/* Catégories */}
-      <div>
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => onCategoryChange(cat)}
-            style={{
-              backgroundColor:
-                selectedCategory === cat ? "#2563eb" : "#eeeeee",
-              color:
-                selectedCategory === cat ? "white" : "black",
-              padding: "10px 15px",
-              margin: "5px",
-              border: "none",
-              borderRadius: "8px",
-              cursor: "pointer"
-            }}
-          >
-            {cat}
+    <section className="filter-panel" aria-label="Recherche et filtres">
+      <label className="search-box">
+        <Search size={19} />
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => onSearchChange(event.target.value)}
+          placeholder="Rechercher un produit..."
+          aria-label="Rechercher un produit"
+        />
+      </label>
+      <label className="select-box">
+        <SlidersHorizontal size={17} />
+        <select value={category} onChange={(event) => onCategoryChange(event.target.value)} aria-label="Filtrer par catégorie">
+          {categories.map((item) => <option key={item} value={item}>{item === "Toutes" ? "Toutes les catégories" : item}</option>)}
+        </select>
+      </label>
+      <div className="stock-tabs" role="group" aria-label="Disponibilité">
+        {[["all", "Tout"], ["available", "En stock"], ["unavailable", "Rupture"]].map(([value, label]) => (
+          <button key={value} type="button" className={stockFilter === value ? "stock-tab active" : "stock-tab"} onClick={() => onStockFilterChange(value)}>
+            {label}
           </button>
         ))}
       </div>
-
-      {/* Filtres */}
-      <label>
-        <input
-          type="checkbox"
-          checked={onlyAvailable}
-          onChange={onToggleAvailable}
-        />
-        En stock uniquement
-      </label>
-
-      <label>
-        <input
-          type="checkbox"
-          checked={onlyFavorites}
-          onChange={onToggleFavorites}
-        />
-        Favoris uniquement
-      </label>
-
-      {/* Réinitialisation */}
-      <button type="button" onClick={onResetFilters}>
-        Réinitialiser
-      </button>
-
-    </div>
+    </section>
   );
 }
-
-export default SearchFilterBar;

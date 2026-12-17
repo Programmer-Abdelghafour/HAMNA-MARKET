@@ -1,0 +1,20 @@
+.card {
+  position: relative; background: #fff; border: 1px solid #e9ede6; border-radius: 18px;
+  overflow: hidden; transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(30, 55, 35, .09); }
+.productMain { display: block; width: 100%; padding: 0; border: 0; text-align: left; background: transparent; cursor: pointer; color: inherit; }
+.visual { height: 160px; display: grid; place-items: center; position: relative; }
+.visual > span { font-size: 66px; filter: drop-shadow(0 7px 5px rgba(0,0,0,.08)); }
+.visual small { position: absolute; left: 13px; top: 13px; padding: 6px 9px; border-radius: 30px; font-size: 10px; font-weight: 700; }
+.inStock { color: #28734b; background: #e8f5eb; }
+.outStock { color: #9b4a40; background: #fae9e5; }
+.info { padding: 16px; }
+.category { color: #788275; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; font-weight: 800; }
+.info h3 { margin: 7px 0 4px; font-size: 16px; letter-spacing: -.3px; }
+.info p { margin: 0; color: #899187; font-size: 12px; }
+.bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; }
+.bottom strong { color: #235b3d; font-size: 19px; }
+.bottom strong small { font-size: 11px; font-weight: 500; color: #899187; }
+.arrow { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #f1f5ee; color: #315d3e; }
+.favorite { position: absolute; z-index: 2; right: 12px; top: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #315d3e; background: rgba(255,255,255,.92); cursor: pointer; }
